@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Subscription Reminder</title>
+    <style>
+        body { font-family: Arial; background: #f0f2f5; padding: 20px; margin: 0; }
+        .container { max-width: 1100px; margin: auto; }
+        h1 { text-align: center; }
+        .form-box { background: white; padding: 20px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 2px 5px #ccc; }
+        input, select, button { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ddd; }
+        button { background: #4a6cf7; color: white; border: none; cursor: pointer; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px #ccc; border-left: 5px solid #4a6cf7; }
+        .badge { float: right; padding: 4px 10px; border-radius: 15px; font-size: 11px; color: white; font-weight: bold; }
+        .upcoming-renewal { border-left-color: orange; }
+        .upcoming-renewal .badge { background: orange; }
+        .renew-now { border-left-color: red; }
+        .renew-now .badge { background: red; }
+        .active .badge { background: green; }
+        .days-left { font-size: 22px; font-weight: bold; margin: 15px 0 5px 0; }
+        .empty { text-align: center; padding: 60px; background: white; border-radius: 8px; color: #666; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Subscription Tracker</h1>
+        
+        <div class="form-box">
+            <form action="/add" method="POST">
+                <input name="service" placeholder="Service Name e.g. Netflix" required>
+                <input name="cost" type="number" placeholder="Cost" required>
+                <select name="period">
+                    <option value="Monthly">Monthly</option>
+                    <option value="Annual">Annual</option>
+                </select>
+                <input name="renewal_date" type="date" required>
+                <button type="submit">Add Subscription</button>
+            </form>
+        </div>
+
+        {% if is_empty %}
+            <div class="empty">
+                <h2>No subscriptions yet</h2>
+                <p>Add your first subscription using the form above to start tracking!</p>
+            </div>
+        {% else %}
+            <div class="grid">
+                {% for sub in subs %}
+                <div class="card {{ sub.alert_class }}">
+                    <span class="badge">{{ sub.alert }}</span>
+                    <h3>{{ sub.service }}</h3>
+                    <p>₹{{ sub.cost }} / {{ sub.period }}</p>
+                    <p>Renews: {{ sub.renewal_date }}</p>
+                    <div class="days-left">
+                        {% if sub.days_left < 0 %}
+                            Expired {{ -sub.days_left }} days ago
+                        {% elif sub.days_left == 0 %}
+                            Renews today
+                        {% else %}
+                            Renews in {{ sub.days_left }} days
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+    "subscriptions": [
+        {
+            "id": 1,
+            "service": "netflix",
+            "cost": 649,
+            "period": "Monthly",
+            "renewal_date": "2026-04-22"
+        },
+        {
+            "id": 2,
+            "service": "Amazon Prime Video",
+            "cost": 889,
+            "period": "Monthly",
+            "renewal_date": "2026-04-10"
+        },
+        {
+            "id": 3,
+            "service": "Disney+ Hotstar",
+            "cost": 4999,
+            "period": "Annual",
+            "renewal_date": "2026-04-25"
+        },
+        {
+            "id": 4,
+            "service": "zee",
+            "cost": 299,
+            "period": "Monthly",
+            "renewal_date": "2026-04-22"
+        },
+        {
+            "id": 5,
+            "service": "prime",
+            "cost": 499,
+            "period": "Monthly",
+            "renewal_date": "2026-04-22"
+        }
+    ]
+}
